@@ -1,0 +1,23 @@
+{
+  "name": "sql",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vikram1931/SQL.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vikram1931/SQL/issues"
+  },
+  "homepage": "https://github.com/vikram1931/SQL#readme",
+  "description": "",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}
