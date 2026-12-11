@@ -8,4 +8,35 @@
 /*select brand,model,color,price from cars where color ='black';*/
 
 
-select brand,model,condition, price from cars where condition =0;
+
+
+--select brand, model, year, price from cars where year != 1965;
+
+
+--select brand, model, price, color from cars where color != 'yellow'
+
+-- .....................NOT and LIKE
+
+-- wild cards 
+--1) % any number of any character
+/* 
+e.g.  '%green%' matches:
+-'light green'
+-'greenish-yellow'
+-'dark green'
+*/
+--2)_ one of any character
+/* 
+e.g.'_-Type' matches:
+
+'x-Type'
+'S-Type'
+'E-Type'
+
+*/
+
+--select brand,model,color , year from cars where color like '%green%'
+
+--select brand,model, color , year from cars where color not like '%green%'
+
+select brand,model,color, year from cars where  model like 'DB_'
