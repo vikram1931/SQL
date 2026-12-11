@@ -55,4 +55,15 @@ e.g.'_-Type' matches:
 
 --select brand,model,year, price from cars where year between 1980 and 1989
 
-select brand,model, condition,color,price from cars where price between 20000 and 60000 and condition between 1 and 3 and color like '%red%'
+--select brand,model, condition,color,price from cars where price between 20000 and 60000 and condition between 1 and 3 and color like '%red%'
+
+
+
+/* OR operator ...................*/
+
+
+--select brand, model, condition, price from cars where price < 250000 or brand ='Porsche';
+
+-- always seperate OR and AND  , group them seperately,  is instead of = 
+
+select brand, model,color, year, price from cars where (color like '%red%' or year between 1960 and 1969) and sold is false;
