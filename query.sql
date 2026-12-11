@@ -39,4 +39,12 @@ e.g.'_-Type' matches:
 
 --select brand,model, color , year from cars where color not like '%green%'
 
-select brand,model,color, year from cars where  model like 'DB_'
+--select brand,model,color, year from cars where  model like 'DB_'
+
+
+/* AND operator ................................*/
+
+--select brand,model,color,year from cars where color not like  '%green%' and model like 'DB_' and year > 1964
+
+select brand,model,year,condition,price from cars where condition >=3 and year <1970
+
