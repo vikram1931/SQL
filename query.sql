@@ -66,4 +66,15 @@ e.g.'_-Type' matches:
 
 -- always seperate OR and AND  , group them seperately,  is instead of = 
 
-select brand, model,color, year, price from cars where (color like '%red%' or year between 1960 and 1969) and sold is false;
+--select brand, model,color, year, price from cars where (color like '%red%' or year between 1960 and 1969) and sold is false;
+
+/* IN operator ,............................... */
+
+
+
+--select brand, model, price, sold from cars where brand in ('Ford', 'Chevrolet','Ferari') and sold is false;
+
+--select brand, model, condition, year from cars where year in (1961,1963,1965,1967,1969) and condition >=3 and sold is false
+
+
+select brand, model, price, sold from cars  where(brand not in ('Ford','Triumph','Chevrolet',Dodge) or price <50000) and sold is false
