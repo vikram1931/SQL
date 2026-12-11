@@ -46,5 +46,13 @@ e.g.'_-Type' matches:
 
 --select brand,model,color,year from cars where color not like  '%green%' and model like 'DB_' and year > 1964
 
-select brand,model,year,condition,price from cars where condition >=3 and year <1970
+--select brand,model,year,condition,price from cars where condition >=3 and year <1970
 
+
+/*  BETWEEN operator ...............*/
+
+
+
+--select brand,model,year, price from cars where year between 1980 and 1989
+
+select brand,model, condition,color,price from cars where price between 20000 and 60000 and condition between 1 and 3 and color like '%red%'
