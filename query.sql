@@ -77,4 +77,14 @@ e.g.'_-Type' matches:
 --select brand, model, condition, year from cars where year in (1961,1963,1965,1967,1969) and condition >=3 and sold is false
 
 
-select brand, model, price, sold from cars  where(brand not in ('Ford','Triumph','Chevrolet',Dodge) or price <50000) and sold is false
+--select brand, model, price, sold from cars  where(brand not in ('Ford','Triumph','Chevrolet',Dodge) or price <50000) and sold is false
+
+
+-- .....................challenges
+
+--select brand,model, color from cars where color ='red' and brand not in('Ferrari') and sold =false 
+
+--select brand,model,color from cars where color not in ('red','blue','white') and brand not in ("Aston Martin",'Bentley',"Jaguar") and sold is false
+
+select brand,model,year, sold from cars where sold is false and ((brand ='Dodge' and year between 1960 and 1969) or 
+ (brand in ('Ford','Triumph') and year between 1970 and 1979 ) ) 
