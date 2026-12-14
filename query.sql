@@ -134,4 +134,18 @@ e.g.'_-Type' matches:
     use the alias total_earnings in your output*/
 
 
-    select sum(price) as total_earnings from cars where sold is true
+   -- select sum(price) as total_earnings from cars where sold is true
+
+
+   --..........................MAX,MIN,AVG
+
+   /*  select the max retail price where sold is true use most_expensive as an alias*/
+
+   --select max(price) as most_expensive from cars where sold is true;
+
+--select floor(avg(price)) as average_price from cars where brand ='Bentley';
+
+--select floor(min(price))  as min_price from cars where brand='Bentley'
+
+
+select ceil(avg(price)) as avg, min(price), max(price) from cars where sold is true
