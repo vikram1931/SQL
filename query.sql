@@ -101,5 +101,23 @@ e.g.'_-Type' matches:
 
 --select brand, model, condition, price from cars order by condition desc, price asc
 
-select brand,model, condition, price from cars where sold is false and condition != 5 order by condition desc, price;
+--select brand,model, condition, price from cars where sold is false and condition != 5 order by condition desc, price;
+
+
+--- LIMIT........................................
+
+
+  
+--select brand, model, year,price from cars order by price desc limit  1;
+
+/*
+	Select the brand, model, color and price from cars
+		where the color is a shade of 'red'
+		and sold is false
+		order by price
+		limit the results to 5
+*/
+
+
+--select brand,model, color, price from cars where color like '%red%' and sold is false order by price limit 5;
 
