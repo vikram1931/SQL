@@ -121,3 +121,17 @@ e.g.'_-Type' matches:
 
 --select brand,model, color, price from cars where color like '%red%' and sold is false order by price limit 5;
 
+
+--......................COUNT and SUM
+
+
+/* count the number of cars where sold is true*/
+
+/*SELECT COUNT(*) as total_sold FROM cars
+	WHERE sold IS TRUE;*/
+
+    /* sum the price of cars where sold is true 
+    use the alias total_earnings in your output*/
+
+
+    select sum(price) as total_earnings from cars where sold is true

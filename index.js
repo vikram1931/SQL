@@ -74,7 +74,7 @@ sold
   const response = await db.query(query);
 
   console.clear();
-  console.table(response.rows, [
+  /* console.table(response.rows, [
     "brand",
     "model",
     "year",
@@ -82,7 +82,8 @@ sold
     "color",
     "condition",
     "sold",
-  ]);
+  ]);*/
+  console.table(response.rows);
 
   return response;
 })()
