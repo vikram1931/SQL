@@ -86,5 +86,20 @@ e.g.'_-Type' matches:
 
 --select brand,model,color from cars where color not in ('red','blue','white') and brand not in ("Aston Martin",'Bentley',"Jaguar") and sold is false
 
-select brand,model,year, sold from cars where sold is false and ((brand ='Dodge' and year between 1960 and 1969) or 
- (brand in ('Ford','Triumph') and year between 1970 and 1979 ) ) 
+/*select brand,model,year, sold from cars where sold is false and ((brand ='Dodge' and year between 1960 and 1969) or 
+ (brand in ('Ford','Triumph') and year between 1970 and 1979 ) ) */
+
+ -- order and aggregates
+
+ --order by alphabetical order and reverse order by desc (descending order)
+
+ --select brand,model from cars order by brand desc;
+
+ --...............sort by year in desc order
+
+-- select brand,model, year from cars order by brand desc, year;
+
+--select brand, model, condition, price from cars order by condition desc, price asc
+
+select brand,model, condition, price from cars where sold is false and condition != 5 order by condition desc, price;
+
