@@ -272,4 +272,9 @@ Retro rides have acquired two new cars this week:
 
 --select * from cars where model = 'Escort RS2000'
 
-select * from cars;
+-- inserting multiple data values at a single time
+/*
+insert into cars(brand, model,year,price,color,condition,sold)
+values('Ford','Escort RS1999',1979,39000,'black',4,false),('Aston Martin','V8 vantage',1977,145000,'dark green',5, false)
+*/
+
