@@ -197,10 +197,51 @@ having count(brand) > 1
 	order the result by car_count
 */
 
-
+/*
 select year, count(cars) as car_count, max(price), min(price)
 from cars
  where sold = true
  group by year
  having count(*) >1
  order by car_count asc
+ */
+
+ -- ................................challenges ..................
+
+
+ /*
+	Select brand, model, and year from cars
+		only show the oldest 5 cars in the database
+		show cars which haven't been sold
+*/
+
+/*
+select brand, model, year 
+from cars 
+order by year asc
+limit 5
+*/
+
+
+/*
+	Select color and count how many cars have each color
+		find cars which have not been sold
+		order by count in descending order
+		only show results where the count is greater than 2
+*/
+/*
+select color, count(color)
+from cars
+where sold = false
+group by color
+having count(color) >2
+order by count(color) desc 
+
+
+Note:  
+Many databases (such as PostgreSQL) process the HAVING clause before the SELECT list aliases are available. 
+Therefore count_color does not exist yet when HAVING is evaluated.
+
+Use the aggregate expression directly:   without using alias
+
+*/
