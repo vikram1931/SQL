@@ -175,9 +175,32 @@ e.g.'_-Type' matches:
 
 
 --...........................................HAVING............
-
+/*
 select brand, count(brand), floor(avg(price)) as AVG 
 from cars 
 where sold is false
 group by brand
 having count(brand) > 1
+
+*/
+
+/*
+	Select:
+		* year
+		* a count of cars from that year, aliased as car_count
+		* the maximum price
+		* the minimum price
+	from the table cars
+		where the car has been sold
+	group by year
+		only show years where more than one car has been sold from that year
+	order the result by car_count
+*/
+
+
+select year, count(cars) as car_count, max(price), min(price)
+from cars
+ where sold = true
+ group by year
+ having count(*) >1
+ order by car_count asc
