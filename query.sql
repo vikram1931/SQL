@@ -148,4 +148,32 @@ e.g.'_-Type' matches:
 --select floor(min(price))  as min_price from cars where brand='Bentley'
 
 
-select ceil(avg(price)) as avg, min(price), max(price) from cars where sold is true
+--select ceil(avg(price)) as avg, min(price), max(price) from cars where sold is true
+
+
+-----GROUP BY........................................................
+
+
+-- select brand, count(brand) as brand_count from cars group by brand;
+
+--select condition, count(condition) as condition_count from cars group by condition
+
+
+/*
+	Select:
+		* the brand
+		* a count of the brand
+		* and an average of the price for each brand
+		* round the average down to the nearest number
+		* alias the average as 'AVG' in your output
+	From cars where
+		the car has not been sold
+	Group the table by brand.
+*/
+
+--select brand, count(brand),floor(avg(price)) as AVG from cars where  sold is false group by brand
+
+
+--...........................................HAVING............
+
+
