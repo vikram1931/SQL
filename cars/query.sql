@@ -307,3 +307,13 @@ where brand ='Porsche' and sold is false
  */
 
 -- DELETE--------------------------
+/*
+delete from cars where condition = 0
+*/
+
+--select * from cars
+/*
+delete from cars where sold is true
+*/
+
+select * from cars;
