@@ -278,3 +278,32 @@ insert into cars(brand, model,year,price,color,condition,sold)
 values('Ford','Escort RS1999',1979,39000,'black',4,false),('Aston Martin','V8 vantage',1977,145000,'dark green',5, false)
 */
 
+/*   UPDATE -------------------------------------------------------
+set the sold column to true for the Ford Escort RS2000
+
+*/
+/*
+update cars set 
+sold = true 
+where brand ='Ford'
+and model ='Escort RS2000'
+*/
+
+/* udpate the record for the Aston Martin DB4 with ID 14 set the condition to 5 and the price to 465000
+
+*/
+/*
+update cars set
+condition = 5, price =465000
+where id = 14
+
+
+*/
+/* set the condition to 1 and the price to 10000$ where the car's brand is Porsche and sold is false */
+/*
+update cars set 
+condition =1, price = 10000
+where brand ='Porsche' and sold is false
+ */
+
+-- DELETE--------------------------
