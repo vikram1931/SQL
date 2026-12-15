@@ -176,4 +176,8 @@ e.g.'_-Type' matches:
 
 --...........................................HAVING............
 
-
+select brand, count(brand), floor(avg(price)) as AVG 
+from cars 
+where sold is false
+group by brand
+having count(brand) > 1
