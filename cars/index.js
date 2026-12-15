@@ -1,9 +1,10 @@
 import { PGlite } from "@electric-sql/pglite";
 import fs from "node:fs";
 
-(async () => {
-  const db = new PGlite();
+try {
+  const db = new PGlite("./pgdata");
 
+  // create table
   await db.exec(`
 CREATE TABLE IF NOT EXISTS cars (
 id SERIAL PRIMARY KEY,
@@ -15,8 +16,20 @@ color TEXT,
 condition INTEGER,
 sold BOOLEAN
 );
+  `);
 
-INSERT INTO cars (
+  // check the existing rows
+
+  const countResult = await db.query(`select count(*) as count from cars`);
+
+  const rowCount = Number(countResult.rows[0].count);
+
+  //seed the data only if the table is empty
+
+  if (rowCount === 0) {
+    console.log("seeding initial car data...");
+
+    await db.exec(`INSERT INTO cars (
 brand,
 model,
 year,
@@ -68,9 +81,13 @@ sold
 ('Porsche', '356B', 1960, 265000, 'silver', 4, false),
 ('Bentley', 'T2', 1978, 52000, 'silver', 4, false);
 `);
+    console.log("seed data inserted");
+  } else {
+    console.log("Table data already contains data. skipping seed");
+  }
 
   const query = fs.readFileSync("query.sql", "utf8");
-
+  // console.log(query);
   const response = await db.query(query);
 
   console.clear();
@@ -85,11 +102,7 @@ sold
   ]);*/
   console.table(response.rows);
 
-  return response;
-})()
-  .then((response) => {
-    console.log(`Query returned ${response.rows.length} rows`);
-  })
-  .catch((error) => {
-    console.error("Database error:", error);
-  });
+  console.log(`Query returned ${response.rows.length}rows`);
+} catch (error) {
+  console.error("Database error:", error);
+}

@@ -245,3 +245,31 @@ Therefore count_color does not exist yet when HAVING is evaluated.
 Use the aggregate expression directly:   without using alias
 
 */
+
+-- Manipulating data----------------------------------------------------------------------
+
+/* These operations are known as Data manipulation language(DML) or CRUD commands
+
+CRUD stands for create, read, update, delete
+
+challenge:--------------------------------------------
+
+Retro rides have acquired two new cars this week:
+		1. A Ford Escort RS2000 from 1978 in blue
+				the car is from 1978, a 4/5 condition
+				the car has not been sold and is listed at $39,000
+		2. A 1977 Aston Martin V8 Vantage in dark green
+				The car is in perfect condition
+				and is listed for sale at $145,000
+
+
+
+*/
+
+/*insert into cars(brand,model,year,price,color, condition,sold) 
+ values ('Ford','Escort RS2000',1978,39000,'blue',4,false) returning *;
+*/
+
+--select * from cars where model = 'Escort RS2000'
+
+select * from cars;
