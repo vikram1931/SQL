@@ -22,3 +22,11 @@
     condition INTEGER,
     sold BOOLEAN
   );
+
+
+CREATE TABLE IF NOT EXISTS dealerships(
+  id SERIAL PRIMARY KEY,
+  city TEXT NOT NULL,
+  state CHAR(2) NOT NULL,
+  established DATE NOT NULL
+);
