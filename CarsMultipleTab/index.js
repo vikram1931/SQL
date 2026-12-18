@@ -20,6 +20,9 @@ try {
   const crudOperations = fs.readFileSync("crud-operations.sql", "utf8");
   await db.exec(crudOperations);
 
+  //alter the existing cars table
+  const alterCarsData = fs.readFileSync("alter-table.sql", "utf-8");
+  await db.exec(alterCarsData);
   // Load the SQL query file
   const query = fs.readFileSync("query.sql", "utf8");
 

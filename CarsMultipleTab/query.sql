@@ -1,4 +1,4 @@
 --select id,brand,model from cars order by id;
 
 
-select * from staff;
+select id, dealership_id,brand,model from cars;
