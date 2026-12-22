@@ -19,6 +19,6 @@
   "homepage": "https://github.com/vikram1931/SQL#readme",
   "description": "",
   "dependencies": {
-    "@electric-sql/pglite": "^0.6.3"
+    "@electric-sql/pglite": "^0.6.4"
   }
 }

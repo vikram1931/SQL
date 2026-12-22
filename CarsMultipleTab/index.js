@@ -20,9 +20,20 @@ try {
   const crudOperations = fs.readFileSync("crud-operations.sql", "utf8");
   await db.exec(crudOperations);
 
+  // Populate our new tables
+  const populateTables = fs.readFileSync("populate-tables.sql", "utf8");
+  await db.exec(populateTables);
+
   //alter the existing cars table
   const alterCarsData = fs.readFileSync("alter-table.sql", "utf-8");
   await db.exec(alterCarsData);
+
+  const insertNewData = fs.readFileSync("insert-new-data.sql", "utf-8");
+  await db.exec(insertNewData);
+
+  // Alter constraints dropping NOT NULL
+  const alterConstraints = fs.readFileSync("alter-constraints.sql", "utf-8");
+  await db.exec(alterConstraints);
   // Load the SQL query file
   const query = fs.readFileSync("query.sql", "utf8");
 
