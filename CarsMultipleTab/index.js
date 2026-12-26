@@ -34,6 +34,11 @@ try {
   // Alter constraints dropping NOT NULL
   const alterConstraints = fs.readFileSync("alter-constraints.sql", "utf-8");
   await db.exec(alterConstraints);
+
+  // update for CASE section
+  const caseUpdate = fs.readFileSync("case-update.sql", "utf-8");
+  await db.exec(caseUpdate);
+
   // Load the SQL query file
   const query = fs.readFileSync("query.sql", "utf8");
 
